@@ -1,7 +1,7 @@
 COMPOSE := docker compose
 SERVICE ?=
 
-.PHONY: help up-core up-nosql up-streaming up-cdc up-search up-admin up-ui up-monitor up-mongo-ui up-kafka-ui up-cassandra up-elastic-ui up stop restart ps logs config pull reset
+.PHONY: help up-core up-nosql up-streaming up-cdc up-search up-admin up-ui up-monitor up-mongo-ui up-kafka-ui up-cassandra up-elastic-ui setup-kibana-dev up stop restart ps logs config pull reset
 
 help:
 	@echo "Local infra commands"
@@ -17,6 +17,7 @@ help:
 	@echo "  make up-kafka-ui    # kafka + kafka-ui"
 	@echo "  make up-cassandra   # cassandra only"
 	@echo "  make up-elastic-ui  # elasticsearch + kibana"
+	@echo "  make setup-kibana-dev # dev template + sample docs + data view"
 	@echo "  make up SERVICE=postgres"
 	@echo "  make up SERVICE=kafka-ui"
 	@echo "  make ps             # running services"
@@ -64,6 +65,9 @@ up-cassandra:
 
 up-elastic-ui:
 	$(COMPOSE) up -d elasticsearch kibana
+
+setup-kibana-dev:
+	bash ./scripts/setup-kibana-dev.sh
 
 down:
 	$(COMPOSE) down

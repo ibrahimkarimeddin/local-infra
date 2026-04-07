@@ -47,6 +47,7 @@ make up-mongo-ui
 make up-kafka-ui
 make up-cassandra
 make up-elastic-ui
+make setup-kibana-dev
 ```
 
 4. Check status:
@@ -94,6 +95,12 @@ make down
 - Kibana: <http://localhost:5601>
 - Prometheus: <http://localhost:9090>
 - Grafana: <http://localhost:3000>
+
+## Elasticsearch Dev Defaults
+
+- `make setup-kibana-dev` creates a `dev-logs-*` index template for local development.
+- It loads sample log documents into a daily sample index.
+- It creates a Kibana data view named `Dev Logs`.
 
 ## Grafana Defaults
 
