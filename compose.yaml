@@ -164,7 +164,7 @@ services:
       - "${KAFKA_UI_PORT}:8080"
 
   debezium:
-    image: debezium/connect:2.7.3.Final
+    image: quay.io/debezium/connect:3.4.3.Final
     container_name: local-debezium
     profiles: ["cdc"]
     depends_on:
@@ -203,7 +203,7 @@ services:
       - "${MONGO_EXPRESS_PORT}:8081"
 
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.3
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.18.0
     container_name: local-elasticsearch
     profiles: ["search"]
     environment:
