@@ -9,6 +9,7 @@ Reusable local infrastructure for database and data-platform work using Docker C
 - `streaming`: Kafka, Kafka UI
 - `cdc`: PostgreSQL, Kafka, Kafka UI, Debezium
 - `search`: Elasticsearch, Kibana
+- `graph`: Neo4j
 - `admin`: Kafka UI, Mongo Express
 - `ui`: Mongo Express
 - `monitor`: Prometheus, Grafana, cAdvisor
@@ -25,6 +26,7 @@ make up-nosql
 make up-streaming
 make up-cdc
 make up-search
+make up-graph
 make up-ui
 make up-monitor
 ```
@@ -47,6 +49,7 @@ make up-mongo-ui
 make up-kafka-ui
 make up-cassandra
 make up-elastic-ui
+make up-neo4j
 make setup-kibana-dev
 ```
 
@@ -80,6 +83,8 @@ make down
 - Debezium Connect: `8083`
 - Elasticsearch: `9200`
 - Kibana: `5601`
+- Neo4j Browser: `7474`
+- Neo4j Bolt: `7687`
 - Mongo Express: `8082`
 - Kafka UI: `8088`
 - Prometheus: `9090`
@@ -93,6 +98,7 @@ make down
 - Debezium Connect: <http://localhost:8083>
 - Elasticsearch: <http://localhost:9200>
 - Kibana: <http://localhost:5601>
+- Neo4j Browser: <http://localhost:7474>
 - Prometheus: <http://localhost:9090>
 - Grafana: <http://localhost:3000>
 
@@ -101,6 +107,14 @@ make down
 - `make setup-kibana-dev` creates a `dev-logs-*` index template for local development.
 - It loads sample log documents into a daily sample index.
 - It creates a Kibana data view named `Dev Logs`.
+
+## Neo4j Defaults
+
+- `make up-neo4j` starts Neo4j by itself.
+- Browser URL: <http://localhost:7474>
+- Bolt URL: `bolt://localhost:7687`
+- Neo4j uses the fixed default username `neo4j`, so this service cannot use `root` as the username.
+- Default local password in this repo is `root`.
 
 ## Grafana Defaults
 
@@ -115,6 +129,7 @@ make down
 - MongoDB: `make up-mongo-ui`, then open <http://localhost:8082>
 - Kafka: `make up-kafka-ui`, then open <http://localhost:8088>
 - Elasticsearch: `make up-elastic-ui`, then open <http://localhost:5601>
+- Neo4j: `make up-neo4j`, then open <http://localhost:7474>
 - Cassandra: `make up-cassandra`, then connect with `cqlsh` or an external client
 
 ## Suggested daily workflow
@@ -124,5 +139,6 @@ make down
 - Use `make up-streaming` for Kafka development.
 - Use `make up-cdc` when testing change data capture with Debezium.
 - Use `make up-search` when you need Elasticsearch and Kibana.
+- Use `make up-graph` when you need Neo4j.
 - Use `make up SERVICE=<name>` when you want just one database at a time.
 - Use `make up-monitor` when you want visibility into running containers without starting every database.

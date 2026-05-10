@@ -1,7 +1,7 @@
 COMPOSE := docker compose
 SERVICE ?=
 
-.PHONY: help up-core up-nosql up-streaming up-cdc up-search up-admin up-ui up-monitor up-mongo-ui up-kafka-ui up-cassandra up-elastic-ui setup-kibana-dev up stop restart ps logs config pull reset
+.PHONY: help up-core up-nosql up-streaming up-cdc up-search up-graph up-admin up-ui up-monitor up-mongo-ui up-kafka-ui up-cassandra up-elastic-ui up-neo4j setup-kibana-dev up stop restart ps logs config pull reset
 
 help:
 	@echo "Local infra commands"
@@ -10,6 +10,7 @@ help:
 	@echo "  make up-streaming   # kafka + kafka-ui"
 	@echo "  make up-cdc         # postgres + kafka + kafka-ui + debezium"
 	@echo "  make up-search      # elasticsearch + kibana"
+	@echo "  make up-graph       # neo4j"
 	@echo "  make up-admin       # admin tools only"
 	@echo "  make up-ui          # mongo-express only"
 	@echo "  make up-monitor     # prometheus + grafana + cadvisor"
@@ -17,6 +18,7 @@ help:
 	@echo "  make up-kafka-ui    # kafka + kafka-ui"
 	@echo "  make up-cassandra   # cassandra only"
 	@echo "  make up-elastic-ui  # elasticsearch + kibana"
+	@echo "  make up-neo4j       # neo4j only"
 	@echo "  make setup-kibana-dev # dev template + sample docs + data view"
 	@echo "  make up SERVICE=postgres"
 	@echo "  make up SERVICE=kafka-ui"
@@ -45,6 +47,9 @@ up-cdc:
 up-search:
 	$(COMPOSE) --profile search up -d
 
+up-graph:
+	$(COMPOSE) --profile graph up -d
+
 up-admin:
 	$(COMPOSE) --profile admin up -d
 
@@ -65,6 +70,9 @@ up-cassandra:
 
 up-elastic-ui:
 	$(COMPOSE) up -d elasticsearch kibana
+
+up-neo4j:
+	$(COMPOSE) up -d neo4j
 
 setup-kibana-dev:
 	bash ./scripts/setup-kibana-dev.sh
@@ -104,5 +112,6 @@ reset:
 		cassandra) docker volume rm local-infra_cassandra_data ;; \
 		kafka) docker volume rm local-infra_kafka_data ;; \
 		elasticsearch) docker volume rm local-infra_elasticsearch_data ;; \
+		neo4j) docker volume rm local-infra_neo4j_data ;; \
 		*) echo "No mapped named volume for $(SERVICE)";; \
 	esac
